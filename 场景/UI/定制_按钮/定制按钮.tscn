@@ -1,0 +1,31 @@
+[gd_scene load_steps=3 format=3 uid="uid://bk27wwu4a1afu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f7kju"]
+bg_color = Color(0.3882353, 0.3882353, 0.3882353, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1vxal"]
+bg_color = Color(0.09411765, 0.62352943, 0.74509805, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="定制按钮" type="Button"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -67.0
+offset_top = -43.0
+offset_right = 67.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_f7kju")
+theme_override_styles/hover = SubResource("StyleBoxFlat_1vxal")
+text = "选择"

@@ -1,0 +1,65 @@
+[gd_scene load_steps=6 format=3 uid="uid://b5ndqpasih0gb"]
+
+[ext_resource type="StyleBox" uid="uid://dv3dta8oumvsb" path="res://风格/通用_风格.tres" id="1_1vxal"]
+[ext_resource type="Script" uid="uid://bgjrvp77k7slx" path="res://场景/UI/升级_页/升级页.gd" id="1_h5d8e"]
+[ext_resource type="Texture2D" uid="uid://dn68qq5evmvwa" path="res://物料资源/sprites/Upgrades/12.png" id="2_f7kju"]
+[ext_resource type="PackedScene" uid="uid://bk27wwu4a1afu" path="res://场景/UI/定制_按钮/定制按钮.tscn" id="4_rcnvs"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1vxal"]
+font_size = 28
+
+[node name="升级页" type="Panel"]
+custom_minimum_size = Vector2(300, 220)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = ExtResource("1_1vxal")
+script = ExtResource("1_h5d8e")
+
+[node name="边距容器" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Control" type="Control" parent="边距容器"]
+layout_mode = 2
+
+[node name="图标" type="TextureRect" parent="边距容器/Control"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_f7kju")
+expand_mode = 1
+
+[node name="名称" type="Label" parent="边距容器/Control"]
+layout_mode = 0
+offset_left = 100.0
+offset_top = 10.0
+offset_right = 281.0
+offset_bottom = 52.666668
+text = "伤害"
+label_settings = SubResource("LabelSettings_1vxal")
+vertical_alignment = 1
+
+[node name="描述" type="Label" parent="边距容器/Control"]
+modulate = Color(0.10174214, 0.5802643, 0.58834136, 1)
+layout_mode = 0
+offset_left = 100.0
+offset_top = 60.0
+offset_right = 281.0
+offset_bottom = 102.66667
+text = "+1"
+label_settings = SubResource("LabelSettings_1vxal")
+vertical_alignment = 1
+
+[node name="定制按钮" parent="边距容器/Control" instance=ExtResource("4_rcnvs")]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 1
+icon_alignment = 1

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="类_单位属性" load_steps=3 format=3 uid="uid://dhs1t04ij5e8x"]
+
+[ext_resource type="Script" uid="uid://tbb6sd5385tr" path="res://资源/单位/单位_属性.gd" id="1_7kv7q"]
+[ext_resource type="Texture2D" uid="uid://dpxw8tsbgrfse" path="res://物料资源/sprites/Players/Player_2.png" id="2_mxxuo"]
+
+[resource]
+script = ExtResource("1_7kv7q")
+"名称" = "格斗家"
+"图标" = ExtResource("2_mxxuo")
+"生命" = 20
+"生命恢复_波次" = 2.0
+"伤害" = 3
+"伤害增加_波次" = 0.0
+"速度" = 250
+"幸运" = 0.0
+"金币_掉落" = 0
+metadata/_custom_type_script = "uid://tbb6sd5385tr"

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="法宝属性" load_steps=2 format=3 uid="uid://i1kkb21k541a"]
+
+[ext_resource type="Script" uid="uid://b1b6n83aig4nf" path="res://资源/物品/法宝/法宝属性.gd" id="1_ws1ku"]
+
+[resource]
+script = ExtResource("1_ws1ku")
+"基础伤害" = 6.0
+"精确度" = 0.5
+"冷却" = 2.0
+"暴击率" = 0.5
+"射程" = 200
+"击退" = 5.0
+metadata/_custom_type_script = "uid://b1b6n83aig4nf"

@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://c8mhcm5w4poq0"]
+
+[ext_resource type="PackedScene" uid="uid://cxc4hyh6x14uf" path="res://场景/单位/敌人/敌人(原型1号).tscn" id="1_en1ud"]
+[ext_resource type="Texture2D" uid="uid://c6vplmpl4q4jr" path="res://物料资源/sprites/Enemies/Enemy_3.png" id="2_210wn"]
+[ext_resource type="Resource" uid="uid://ke0q8m8r6ehp" path="res://资源/单位/敌人/敌人(牛角).tres" id="2_bb3pr"]
+
+[node name="敌人3号" instance=ExtResource("1_en1ud")]
+"属性" = ExtResource("2_bb3pr")
+
+[node name="角色精灵" parent="视觉效果" index="1"]
+texture = ExtResource("2_210wn")

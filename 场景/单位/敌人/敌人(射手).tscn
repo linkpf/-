@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://oja4s8ybmy81"]
+
+[ext_resource type="PackedScene" uid="uid://cxc4hyh6x14uf" path="res://场景/单位/敌人/敌人(原型1号).tscn" id="1_6sh1m"]
+[ext_resource type="Texture2D" uid="uid://4mllmwdfhmce" path="res://物料资源/sprites/Enemies/Enemy_4.png" id="2_00ilc"]
+[ext_resource type="Resource" uid="uid://8xvvjnikf3s" path="res://资源/单位/敌人/敌人(射手).tres" id="2_2q14h"]
+[ext_resource type="Script" uid="uid://n8ddnpo3lr30" path="res://场景/单位/敌人/射击行为.gd" id="4_hnl48"]
+[ext_resource type="PackedScene" uid="uid://c0qqxt67fq1ds" path="res://场景/投射物/投射物_敌人(射手).tscn" id="5_lgvtd"]
+
+[node name="敌人(射手)" instance=ExtResource("1_6sh1m")]
+"属性" = ExtResource("2_2q14h")
+
+[node name="角色精灵" parent="视觉效果" index="1"]
+texture = ExtResource("2_00ilc")
+
+[node name="开火位置" type="Marker2D" parent="视觉效果" index="2"]
+position = Vector2(-84, -42)
+
+[node name="射击行为" type="Node2D" parent="." index="10" node_paths=PackedStringArray("敌人", "开火位置")]
+script = ExtResource("4_hnl48")
+"敌人" = NodePath("..")
+"开火位置" = NodePath("../视觉效果/开火位置")
+"弹道数量" = 6
+"子弹场景" = ExtResource("5_lgvtd")
+"子弹射速" = 1000

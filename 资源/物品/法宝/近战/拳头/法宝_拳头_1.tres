@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="类_物品法宝" load_steps=6 format=3 uid="uid://cix04uqewq46a"]
+
+[ext_resource type="Script" uid="uid://bua6y7f0glask" path="res://资源/物品/法宝/物品_法宝.gd" id="1_qm5f1"]
+[ext_resource type="Resource" uid="uid://cp381h3t86vuw" path="res://资源/物品/法宝/近战/拳头/属性_拳头_1.tres" id="2_2xrkg"]
+[ext_resource type="Resource" uid="uid://cvy3sy8i54647" path="res://资源/物品/法宝/近战/拳头/法宝_拳头_2.tres" id="2_i06ag"]
+[ext_resource type="Texture2D" uid="uid://cyh23wqn8vcac" path="res://物料资源/sprites/Weapons/Icons/weapon_punch_icon.png" id="2_v7oab"]
+[ext_resource type="PackedScene" uid="uid://ca3g7a4j3evmm" path="res://场景/法宝/近战/法宝_拳头.tscn" id="3_i06ag"]
+
+[resource]
+script = ExtResource("1_qm5f1")
+"场景" = ExtResource("3_i06ag")
+"属性" = ExtResource("2_2xrkg")
+"品质提升" = ExtResource("2_i06ag")
+"物品_名称" = "拳头1"
+"物品_图标" = ExtResource("2_v7oab")
+"物品_消耗" = 12
+metadata/_custom_type_script = "uid://bua6y7f0glask"

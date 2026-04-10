@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://ckrekd4i721xj"]
+
+[ext_resource type="PackedScene" uid="uid://6ybktijusv3r" path="res://场景/法宝/法宝.tscn" id="1_plxtn"]
+[ext_resource type="Texture2D" uid="uid://xqoogkscdty6" path="res://物料资源/sprites/Weapons/Range/WeaponLaser.png" id="2_hjnd8"]
+[ext_resource type="Script" uid="uid://bgfvjfostwny8" path="res://场景/法宝/远程/远程_法宝行为.gd" id="3_1rafj"]
+
+[node name="法宝_激光枪" instance=ExtResource("1_plxtn")]
+
+[node name="精灵" parent="." index="0"]
+position = Vector2(15, -6)
+texture = ExtResource("2_hjnd8")
+
+[node name="枪口" type="Marker2D" parent="精灵" index="0"]
+unique_name_in_owner = true
+position = Vector2(66, -6)
+
+[node name="法宝行为" parent="." index="3" node_paths=PackedStringArray("法宝")]
+script = ExtResource("3_1rafj")
+"法宝" = NodePath("..")

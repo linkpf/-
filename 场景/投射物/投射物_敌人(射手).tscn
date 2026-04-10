@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://c0qqxt67fq1ds"]
+
+[ext_resource type="PackedScene" uid="uid://8myrcur1c6sr" path="res://场景/投射物/投射物_手枪.tscn" id="1_bp8fx"]
+[ext_resource type="Texture2D" uid="uid://dkji1b4um54aj" path="res://物料资源/sprites/Projectiles/Projectile_enemy.png" id="2_2vxam"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2vxam"]
+radius = 20.0
+
+[node name="投射物_敌人（射手）" instance=ExtResource("1_bp8fx")]
+
+[node name="精灵" parent="." index="0"]
+texture = ExtResource("2_2vxam")
+
+[node name="类_碰撞盒组件" parent="." index="2"]
+collision_layer = 4
+collision_mask = 32
+
+[node name="碰撞区域" parent="类_碰撞盒组件" index="0"]
+shape = SubResource("CircleShape2D_2vxam")

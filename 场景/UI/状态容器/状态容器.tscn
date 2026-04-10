@@ -1,0 +1,353 @@
+[gd_scene load_steps=7 format=3 uid="uid://ddjl5ktjr37q5"]
+
+[ext_resource type="Script" uid="uid://c78gdckpeil3" path="res://场景/UI/状态容器/状态容器.gd" id="1_n6uue"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n6uue"]
+bg_color = Color(0.09803922, 0.09803922, 0.09803922, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="SystemFont" id="SystemFont_3c713"]
+subpixel_positioning = 0
+
+[sub_resource type="Theme" id="Theme_3njbg"]
+default_font = SubResource("SystemFont_3c713")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c3dmy"]
+bg_color = Color(0.039215688, 0.7137255, 0.8784314, 0.3137255)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_n6uue"]
+font_size = 24
+
+[node name="状态容器" type="Panel"]
+custom_minimum_size = Vector2(480, 550)
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n6uue")
+script = ExtResource("1_n6uue")
+
+[node name="边距容器" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="垂直容器" type="VBoxContainer" parent="边距容器"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="状态_生命" type="Panel" parent="边距容器/垂直容器"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme = SubResource("Theme_3njbg")
+theme_type_variation = &"默认"
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3dmy")
+
+[node name="名称" type="Label" parent="边距容器/垂直容器/状态_生命"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -16.0
+offset_right = 109.0
+offset_bottom = 16.0
+grow_vertical = 2
+text = "最大生命:"
+label_settings = SubResource("LabelSettings_n6uue")
+
+[node name="生命_数值" type="Label" parent="边距容器/垂直容器/状态_生命"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -16.0
+offset_right = -8.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "10"
+label_settings = SubResource("LabelSettings_n6uue")
+horizontal_alignment = 2
+
+[node name="状态_再生" type="Panel" parent="边距容器/垂直容器"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme = SubResource("Theme_3njbg")
+theme_type_variation = &"默认"
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3dmy")
+
+[node name="名称" type="Label" parent="边距容器/垂直容器/状态_再生"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -16.0
+offset_right = 109.0
+offset_bottom = 16.0
+grow_vertical = 2
+text = "再生"
+label_settings = SubResource("LabelSettings_n6uue")
+
+[node name="再生_数值" type="Label" parent="边距容器/垂直容器/状态_再生"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -16.0
+offset_right = -8.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "10"
+label_settings = SubResource("LabelSettings_n6uue")
+horizontal_alignment = 2
+
+[node name="状态_吸血" type="Panel" parent="边距容器/垂直容器"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme = SubResource("Theme_3njbg")
+theme_type_variation = &"默认"
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3dmy")
+
+[node name="名称" type="Label" parent="边距容器/垂直容器/状态_吸血"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -16.0
+offset_right = 109.0
+offset_bottom = 16.0
+grow_vertical = 2
+text = "吸血率"
+label_settings = SubResource("LabelSettings_n6uue")
+
+[node name="吸血_数值" type="Label" parent="边距容器/垂直容器/状态_吸血"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -16.0
+offset_right = -8.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "10"
+label_settings = SubResource("LabelSettings_n6uue")
+horizontal_alignment = 2
+
+[node name="状态_伤害" type="Panel" parent="边距容器/垂直容器"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme = SubResource("Theme_3njbg")
+theme_type_variation = &"默认"
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3dmy")
+
+[node name="名称" type="Label" parent="边距容器/垂直容器/状态_伤害"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -16.0
+offset_right = 109.0
+offset_bottom = 16.0
+grow_vertical = 2
+text = "伤害"
+label_settings = SubResource("LabelSettings_n6uue")
+
+[node name="伤害_数值" type="Label" parent="边距容器/垂直容器/状态_伤害"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -16.0
+offset_right = -8.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "10"
+label_settings = SubResource("LabelSettings_n6uue")
+horizontal_alignment = 2
+
+[node name="状态_幸运" type="Panel" parent="边距容器/垂直容器"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme = SubResource("Theme_3njbg")
+theme_type_variation = &"默认"
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3dmy")
+
+[node name="名称" type="Label" parent="边距容器/垂直容器/状态_幸运"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -16.0
+offset_right = 109.0
+offset_bottom = 16.0
+grow_vertical = 2
+text = "幸运"
+label_settings = SubResource("LabelSettings_n6uue")
+
+[node name="幸运_数值" type="Label" parent="边距容器/垂直容器/状态_幸运"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -16.0
+offset_right = -8.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "10"
+label_settings = SubResource("LabelSettings_n6uue")
+horizontal_alignment = 2
+
+[node name="状态_速度" type="Panel" parent="边距容器/垂直容器"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme = SubResource("Theme_3njbg")
+theme_type_variation = &"默认"
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3dmy")
+
+[node name="名称" type="Label" parent="边距容器/垂直容器/状态_速度"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -16.0
+offset_right = 109.0
+offset_bottom = 16.0
+grow_vertical = 2
+text = "速度"
+label_settings = SubResource("LabelSettings_n6uue")
+
+[node name="速度_数值" type="Label" parent="边距容器/垂直容器/状态_速度"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -16.0
+offset_right = -8.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "10"
+label_settings = SubResource("LabelSettings_n6uue")
+horizontal_alignment = 2
+
+[node name="状态_阻挡" type="Panel" parent="边距容器/垂直容器"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme = SubResource("Theme_3njbg")
+theme_type_variation = &"默认"
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3dmy")
+
+[node name="名称" type="Label" parent="边距容器/垂直容器/状态_阻挡"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -16.0
+offset_right = 109.0
+offset_bottom = 16.0
+grow_vertical = 2
+text = "阻挡率"
+label_settings = SubResource("LabelSettings_n6uue")
+
+[node name="阻挡_数值" type="Label" parent="边距容器/垂直容器/状态_阻挡"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -16.0
+offset_right = -8.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "10"
+label_settings = SubResource("LabelSettings_n6uue")
+horizontal_alignment = 2
+
+[node name="状态_收获" type="Panel" parent="边距容器/垂直容器"]
+custom_minimum_size = Vector2(0, 45)
+layout_mode = 2
+theme = SubResource("Theme_3njbg")
+theme_type_variation = &"默认"
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3dmy")
+
+[node name="名称" type="Label" parent="边距容器/垂直容器/状态_收获"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 5.0
+offset_top = -16.0
+offset_right = 109.0
+offset_bottom = 16.0
+grow_vertical = 2
+text = "收获"
+label_settings = SubResource("LabelSettings_n6uue")
+
+[node name="收获_数值" type="Label" parent="边距容器/垂直容器/状态_收获"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -112.0
+offset_top = -16.0
+offset_right = -8.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "10"
+label_settings = SubResource("LabelSettings_n6uue")
+horizontal_alignment = 2

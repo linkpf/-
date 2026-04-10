@@ -1,0 +1,49 @@
+[gd_scene load_steps=10 format=3 uid="uid://c78a5pfb2kgtl"]
+
+[ext_resource type="Script" uid="uid://hwkgjmr5v8vd" path="res://场景/战斗场景.gd" id="1_fr3q7"]
+[ext_resource type="Texture2D" uid="uid://cy4xfx762bxgb" path="res://物料资源/sprites/BG.png" id="1_yd82i"]
+[ext_resource type="Texture2D" uid="uid://ov4fmsbglo55" path="res://物料资源/sprites/Map.png" id="2_q5w8x"]
+[ext_resource type="Script" uid="uid://dawlkwf4ckmek" path="res://场景/摄像机.gd" id="4_m3fio"]
+[ext_resource type="PackedScene" uid="uid://dgpjt8b2f7oop" path="res://场景/单位/敌人/敌人(充能者).tscn" id="5_e7s5r"]
+[ext_resource type="PackedScene" uid="uid://dxxo68qy3n652" path="res://场景/单位/玩家/玩家（圆球1号）.tscn" id="6_hbnbd"]
+[ext_resource type="PackedScene" uid="uid://oja4s8ybmy81" path="res://场景/单位/敌人/敌人(射手).tscn" id="7_hbnbd"]
+[ext_resource type="Script" uid="uid://cylhm51jfluaj" path="res://场景/敌人刷新器.gd" id="8_8ax8v"]
+[ext_resource type="Resource" uid="uid://5n7paayqjfyd" path="res://资源/怪物刷新/数据/刷新波次_1_5.tres" id="9_da3cy"]
+
+[node name="战斗场景" type="Node2D"]
+script = ExtResource("1_fr3q7")
+"飘字颜色_标准" = Color(1, 1, 1, 1)
+"飘字颜色_阻挡" = Color(1, 0.2901961, 0.45490196, 1)
+"飘字颜色_回复" = Color(0, 0.627451, 0.02745098, 1)
+
+[node name="黑色背景" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("1_yd82i")
+
+[node name="草地背景" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("2_q5w8x")
+
+[node name="摄像机" type="Camera2D" parent="."]
+script = ExtResource("4_m3fio")
+
+[node name="敌人(充能者)" parent="." instance=ExtResource("5_e7s5r")]
+position = Vector2(-394, -82)
+
+[node name="玩家（圆球1号）" parent="." instance=ExtResource("6_hbnbd")]
+
+[node name="敌人(射手)" parent="." instance=ExtResource("7_hbnbd")]
+position = Vector2(-701, 198)
+
+[node name="敌人刷新器" type="Node2D" parent="."]
+position = Vector2(-701, 198)
+script = ExtResource("8_8ax8v")
+"波次数据" = Array[Object]([ExtResource("9_da3cy")])
+
+[node name="计时器_敌人刷新" type="Timer" parent="敌人刷新器"]
+one_shot = true
+
+[node name="计时器_波次刷新" type="Timer" parent="敌人刷新器"]
+one_shot = true
+
+[connection signal="timeout" from="敌人刷新器/计时器_敌人刷新" to="敌人刷新器" method="_on_计时器_敌人刷新_timeout"]

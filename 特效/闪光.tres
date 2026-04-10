@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://ipoy2fsw3bdy"]
+
+[ext_resource type="Shader" uid="uid://by0frypy6rgc8" path="res://特效/闪光.gdshader" id="1_vjd7q"]
+
+[resource]
+shader = ExtResource("1_vjd7q")

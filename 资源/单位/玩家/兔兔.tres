@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="类_单位属性" load_steps=3 format=3 uid="uid://beru6ncun017"]
+
+[ext_resource type="Script" uid="uid://tbb6sd5385tr" path="res://资源/单位/单位_属性.gd" id="1_la2if"]
+[ext_resource type="Texture2D" uid="uid://dmox6e28kf6ax" path="res://物料资源/sprites/Players/Player_4.png" id="2_txpqt"]
+
+[resource]
+script = ExtResource("1_la2if")
+"名称" = "兔兔"
+"图标" = ExtResource("2_txpqt")
+"生命" = 10
+"生命恢复_波次" = 5.0
+"伤害" = 2
+"伤害增加_波次" = 0.0
+"速度" = 400
+"幸运" = 10.0
+"金币_掉落" = 0
+metadata/_custom_type_script = "uid://tbb6sd5385tr"

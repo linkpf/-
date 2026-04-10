@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="类_物品法宝" load_steps=6 format=3 uid="uid://sy4m1qur26vv"]
+
+[ext_resource type="Script" uid="uid://bua6y7f0glask" path="res://资源/物品/法宝/物品_法宝.gd" id="1_rtp1o"]
+[ext_resource type="Resource" uid="uid://myvoet8oj4hq" path="res://资源/物品/法宝/远程/散弹枪/法宝_散弹枪3.tres" id="2_6omql"]
+[ext_resource type="PackedScene" uid="uid://ckrekd4i721xj" path="res://场景/法宝/远程/法宝_激光枪.tscn" id="3_3s8w7"]
+[ext_resource type="Resource" uid="uid://bn2bpcaprearr" path="res://资源/物品/法宝/远程/散弹枪/属性_散弹枪_2.tres" id="4_6bylu"]
+[ext_resource type="Texture2D" uid="uid://dx2oqsohwycoa" path="res://物料资源/sprites/Weapons/Icons/weapon_shotgun_icon.png" id="5_6omql"]
+
+[resource]
+script = ExtResource("1_rtp1o")
+"场景" = ExtResource("3_3s8w7")
+"属性" = ExtResource("4_6bylu")
+"品质提升" = ExtResource("2_6omql")
+"物品_名称" = "散弹枪2"
+"物品_图标" = ExtResource("5_6omql")
+"物品_消耗" = 15
+metadata/_custom_type_script = "uid://bua6y7f0glask"

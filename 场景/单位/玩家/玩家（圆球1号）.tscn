@@ -1,0 +1,116 @@
+[gd_scene load_steps=10 format=3 uid="uid://dxxo68qy3n652"]
+
+[ext_resource type="PackedScene" uid="uid://dkgotc02u0xkm" path="res://场景/单位/单位.tscn" id="1_446uy"]
+[ext_resource type="Script" uid="uid://bs7h64rj675ii" path="res://场景/单位/玩家/玩家（圆球1号）.gd" id="2_5usb6"]
+[ext_resource type="Resource" uid="uid://ca7ugx4ybco1d" path="res://资源/单位/玩家/圆球1号.tres" id="3_4fqwk"]
+[ext_resource type="Texture2D" uid="uid://cproxhccob85g" path="res://物料资源/sprites/Players/Player_1.png" id="4_d2fcf"]
+[ext_resource type="Script" uid="uid://cjvrkkeu7of7q" path="res://场景/轨迹.gd" id="4_klek0"]
+[ext_resource type="Script" uid="uid://ncxuvhvcaaok" path="res://场景/单位/玩家/法宝容器.gd" id="6_4rgvy"]
+
+[sub_resource type="Curve" id="Curve_d2fcf"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wdnk8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d2fcf"]
+radius = 28.0
+
+[node name="玩家（圆球1号）" instance=ExtResource("1_446uy")]
+collision_mask = 2
+script = ExtResource("2_5usb6")
+"冲刺时长" = 0.5
+"冲刺CD" = 1.0
+"冲刺速度倍率" = 2.5
+"属性" = ExtResource("3_4fqwk")
+
+[node name="阴影" parent="视觉效果" index="0"]
+z_index = 1
+
+[node name="角色精灵" parent="视觉效果" index="1"]
+z_index = 1
+texture = ExtResource("4_d2fcf")
+
+[node name="轨迹" type="Line2D" parent="视觉效果" index="2" node_paths=PackedStringArray("角色")]
+unique_name_in_owner = true
+top_level = true
+position = Vector2(0, -29)
+scale = Vector2(1.8125, 1)
+width = 20.0
+width_curve = SubResource("Curve_d2fcf")
+script = ExtResource("4_klek0")
+"角色" = NodePath("../..")
+
+[node name="碰撞检测" parent="." index="1"]
+z_index = 2
+position = Vector2(0, -29)
+shape = SubResource("CircleShape2D_wdnk8")
+debug_color = Color(0.7723256, 0.36176378, 0.6660702, 0.41960785)
+
+[node name="计时_冲刺时长" type="Timer" parent="." index="3"]
+one_shot = true
+
+[node name="计时_冲刺CD" type="Timer" parent="." index="4"]
+one_shot = true
+
+[node name="计时_轨迹" type="Timer" parent="." index="5"]
+unique_name_in_owner = true
+one_shot = true
+
+[node name="伤害盒组件" parent="." index="6"]
+collision_layer = 32
+collision_mask = 4
+
+[node name="伤害判定区域" type="CollisionShape2D" parent="伤害盒组件" index="0"]
+z_index = 1
+position = Vector2(0, -29)
+shape = SubResource("CircleShape2D_d2fcf")
+
+[node name="生命条" parent="." index="8"]
+"背景颜色" = Color(0.13725491, 0.019607844, 0.02745098, 1)
+"填充颜色" = Color(1, 0.2901961, 0.45490196, 1)
+
+[node name="法宝容器" type="Node2D" parent="." index="10"]
+script = ExtResource("6_4rgvy")
+
+[node name="法宝数量1" type="Node2D" parent="法宝容器" index="0"]
+
+[node name="位置1" type="Marker2D" parent="法宝容器/法宝数量1" index="0"]
+position = Vector2(60, -30)
+
+[node name="法宝数量2" type="Node2D" parent="法宝容器" index="1"]
+
+[node name="位置1" type="Marker2D" parent="法宝容器/法宝数量2" index="0"]
+position = Vector2(60, -30)
+
+[node name="位置2" type="Marker2D" parent="法宝容器/法宝数量2" index="1"]
+position = Vector2(-60, -30)
+
+[node name="法宝数量3" type="Node2D" parent="法宝容器" index="2"]
+
+[node name="位置1" type="Marker2D" parent="法宝容器/法宝数量3" index="0"]
+position = Vector2(60, -30)
+
+[node name="位置2" type="Marker2D" parent="法宝容器/法宝数量3" index="1"]
+position = Vector2(-60, -30)
+
+[node name="位置3" type="Marker2D" parent="法宝容器/法宝数量3" index="2"]
+position = Vector2(0, -100)
+
+[node name="法宝数量4" type="Node2D" parent="法宝容器" index="3"]
+
+[node name="位置1" type="Marker2D" parent="法宝容器/法宝数量4" index="0"]
+position = Vector2(60, -30)
+
+[node name="位置2" type="Marker2D" parent="法宝容器/法宝数量4" index="1"]
+position = Vector2(-60, -30)
+
+[node name="位置3" type="Marker2D" parent="法宝容器/法宝数量4" index="2"]
+position = Vector2(0, -100)
+
+[node name="位置4" type="Marker2D" parent="法宝容器/法宝数量4" index="3"]
+position = Vector2(0, 40)
+
+[connection signal="timeout" from="计时_冲刺时长" to="." method="_on_计时_冲刺时长_timeout"]
+[connection signal="timeout" from="计时_冲刺CD" to="." method="_on_计时_冲刺cd_timeout"]
+[connection signal="timeout" from="计时_轨迹" to="视觉效果/轨迹" method="_on_计时_轨迹_timeout"]

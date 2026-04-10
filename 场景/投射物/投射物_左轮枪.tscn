@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bnd7jebsiy3o5"]
+
+[ext_resource type="PackedScene" uid="uid://8myrcur1c6sr" path="res://场景/投射物/投射物_手枪.tscn" id="1_suojc"]
+[ext_resource type="Texture2D" uid="uid://d3m2aqwl8u1qx" path="res://物料资源/sprites/Projectiles/Projectile_4.png" id="2_i2f2s"]
+
+[node name="投射物_左轮" instance=ExtResource("1_suojc")]
+
+[node name="精灵" parent="." index="0"]
+texture = ExtResource("2_i2f2s")

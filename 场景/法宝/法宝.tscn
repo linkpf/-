@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://6ybktijusv3r"]
+
+[ext_resource type="Script" uid="uid://c5ri4kcldbyhx" path="res://场景/法宝/法宝.gd" id="1_oo111"]
+[ext_resource type="Script" uid="uid://dlbtxv12dhw3w" path="res://场景/法宝/近战/近战_法宝行为.gd" id="2_jf8j8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_unlqx"]
+radius = 150.0
+
+[node name="法宝" type="Node2D"]
+script = ExtResource("1_oo111")
+
+[node name="精灵" type="Sprite2D" parent="."]
+z_index = 1
+scale = Vector2(0.5, 0.5)
+
+[node name="检测" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="碰撞形状" type="CollisionShape2D" parent="检测"]
+shape = SubResource("CircleShape2D_unlqx")
+
+[node name="计时_冷却" type="Timer" parent="."]
+one_shot = true
+
+[node name="法宝行为" type="Node2D" parent="."]
+script = ExtResource("2_jf8j8")
+
+[connection signal="area_entered" from="检测" to="." method="_on_检测_area_entered"]
+[connection signal="area_exited" from="检测" to="." method="_on_检测_area_exited"]

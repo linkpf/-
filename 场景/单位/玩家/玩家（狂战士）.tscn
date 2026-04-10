@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://djgfr5dpxkqnt"]
+
+[ext_resource type="PackedScene" uid="uid://dxxo68qy3n652" path="res://场景/单位/玩家/玩家（圆球1号）.tscn" id="1_1fg7m"]
+[ext_resource type="Resource" uid="uid://cy3pp4yc8lk7d" path="res://资源/单位/玩家/狂战士.tres" id="2_e3khv"]
+[ext_resource type="Texture2D" uid="uid://bt0lww88864ws" path="res://物料资源/sprites/Players/Player_5.png" id="2_iyr7h"]
+
+[node name="玩家（狂战士）" instance=ExtResource("1_1fg7m")]
+"属性" = ExtResource("2_e3khv")
+
+[node name="角色精灵" parent="视觉效果" index="1"]
+texture = ExtResource("2_iyr7h")

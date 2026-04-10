@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="类_物品法宝" load_steps=13 format=3 uid="uid://wqr17r507rl2"]
+
+[ext_resource type="Script" uid="uid://bua6y7f0glask" path="res://资源/物品/法宝/物品_法宝.gd" id="1_rtpcn"]
+[ext_resource type="PackedScene" uid="uid://ca3g7a4j3evmm" path="res://场景/法宝/近战/法宝_拳头.tscn" id="2_y12jc"]
+[ext_resource type="Texture2D" uid="uid://cyh23wqn8vcac" path="res://物料资源/sprites/Weapons/Icons/weapon_punch_icon.png" id="3_inna5"]
+[ext_resource type="Resource" uid="uid://b2xse1qf8vrtf" path="res://资源/物品/法宝/近战/剑/属性_剑_3.tres" id="4_rtpcn"]
+[ext_resource type="PackedScene" uid="uid://b1kr7p7cpochl" path="res://场景/法宝/近战/法宝_剑.tscn" id="4_y12jc"]
+[ext_resource type="Texture2D" uid="uid://bnb452021oi28" path="res://物料资源/sprites/Weapons/Icons/weapon_sword_icon.png" id="5_3lxxr"]
+
+[sub_resource type="Resource" id="Resource_74al3"]
+metadata/__load_path__ = "res://资源/物品/法宝/近战/剑/属性_拳头_4.tres"
+
+[sub_resource type="Resource" id="Resource_ofk0t"]
+script = ExtResource("1_rtpcn")
+"场景" = ExtResource("2_y12jc")
+"属性" = SubResource("Resource_74al3")
+"物品_名称" = "拳头1"
+"物品_图标" = ExtResource("3_inna5")
+"物品_消耗" = 96
+metadata/_custom_type_script = "uid://bua6y7f0glask"
+
+[sub_resource type="Resource" id="Resource_sy3l4"]
+metadata/__load_path__ = "res://资源/物品/法宝/近战/剑/属性_拳头_3.tres"
+
+[sub_resource type="Resource" id="Resource_sbec5"]
+script = ExtResource("1_rtpcn")
+"场景" = ExtResource("2_y12jc")
+"属性" = SubResource("Resource_sy3l4")
+"品质提升" = SubResource("Resource_ofk0t")
+"物品_名称" = "拳头1"
+"物品_图标" = ExtResource("3_inna5")
+"物品_消耗" = 48
+metadata/_custom_type_script = "uid://bua6y7f0glask"
+
+[sub_resource type="Resource" id="Resource_l0t16"]
+metadata/__load_path__ = "res://资源/物品/法宝/近战/剑/属性_拳头_2.tres"
+
+[sub_resource type="Resource" id="Resource_6vh1i"]
+script = ExtResource("1_rtpcn")
+"场景" = ExtResource("2_y12jc")
+"属性" = SubResource("Resource_l0t16")
+"品质提升" = SubResource("Resource_sbec5")
+"物品_名称" = "拳头1"
+"物品_图标" = ExtResource("3_inna5")
+"物品_消耗" = 24
+metadata/_custom_type_script = "uid://bua6y7f0glask"
+
+[resource]
+script = ExtResource("1_rtpcn")
+"场景" = ExtResource("4_y12jc")
+"属性" = ExtResource("4_rtpcn")
+"品质提升" = SubResource("Resource_6vh1i")
+"物品_名称" = "剑3"
+"物品_图标" = ExtResource("5_3lxxr")
+"物品_消耗" = 12
+metadata/_custom_type_script = "uid://bua6y7f0glask"

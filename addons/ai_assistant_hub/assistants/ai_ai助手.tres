@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AIAssistantResource" load_steps=4 format=3 uid="uid://bpdyj51455mt4"]
+
+[ext_resource type="Resource" uid="uid://c0xq2vafep0gu" path="res://addons/ai_assistant_hub/llm_providers/ollama.tres" id="1_d02re"]
+[ext_resource type="Script" uid="uid://dnyvco2t821xp" path="res://addons/ai_assistant_hub/quick_prompts/ai_quick_prompt_resource.gd" id="2_is8l4"]
+[ext_resource type="Script" uid="uid://bwe50jtl3gapf" path="res://addons/ai_assistant_hub/assistants/ai_assistant_resource.gd" id="3_hfxir"]
+
+[resource]
+script = ExtResource("3_hfxir")
+type_name = "AI助手"
+ai_model = "qwen3:8b"
+llm_provider = ExtResource("1_d02re")
+ai_description = "千问3:8b模型"

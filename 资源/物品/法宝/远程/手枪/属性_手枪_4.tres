@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="法宝属性" load_steps=3 format=3 uid="uid://bcjt33polnigp"]
+
+[ext_resource type="Script" uid="uid://b1b6n83aig4nf" path="res://资源/物品/法宝/法宝属性.gd" id="1_4bd54"]
+[ext_resource type="PackedScene" uid="uid://8myrcur1c6sr" path="res://场景/投射物/投射物_手枪.tscn" id="2_bd60n"]
+
+[resource]
+script = ExtResource("1_4bd54")
+"基础伤害" = 4.0
+"冷却" = 0.5
+"暴击率" = 0.2
+"射程" = 500
+"远程_场景" = ExtResource("2_bd60n")
+metadata/_custom_type_script = "uid://b1b6n83aig4nf"

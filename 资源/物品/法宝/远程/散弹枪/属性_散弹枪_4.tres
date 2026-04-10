@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="法宝属性" load_steps=3 format=3 uid="uid://dnh6petm2iqsk"]
+
+[ext_resource type="Script" uid="uid://b1b6n83aig4nf" path="res://资源/物品/法宝/法宝属性.gd" id="1_gonpg"]
+[ext_resource type="PackedScene" uid="uid://8myrcur1c6sr" path="res://场景/投射物/投射物_手枪.tscn" id="2_wn7jf"]
+
+[resource]
+script = ExtResource("1_gonpg")
+"基础伤害" = 5.0
+"精确度" = 0.8
+"冷却" = 2.0
+"命中率" = 0.8
+"暴击率" = 0.5
+"射程" = 300
+"后坐力" = 0
+"远程_场景" = ExtResource("2_wn7jf")
+"远程_射速" = 2000.0
+"远程_穿透" = 99
+metadata/_custom_type_script = "uid://b1b6n83aig4nf"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="类_单位属性" load_steps=3 format=3 uid="uid://hahm74ca4ghh"]
+
+[ext_resource type="Script" uid="uid://tbb6sd5385tr" path="res://资源/单位/单位_属性.gd" id="1_3vkej"]
+[ext_resource type="Texture2D" uid="uid://emsi6ifyt0vf" path="res://物料资源/sprites/Enemies/Enemy_5.png" id="2_3vkej"]
+
+[resource]
+script = ExtResource("1_3vkej")
+"名称" = "敌人1号"
+"类型" = 1
+"图标" = ExtResource("2_3vkej")
+"生命" = 3
+"伤害" = 3.0
+"速度" = 50
+"幸运" = 0.0
+"阻挡概率" = 1.0
+metadata/_custom_type_script = "uid://tbb6sd5385tr"

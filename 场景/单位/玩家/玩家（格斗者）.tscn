@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://c40w6riraasw6"]
+
+[ext_resource type="PackedScene" uid="uid://dxxo68qy3n652" path="res://场景/单位/玩家/玩家（圆球1号）.tscn" id="1_bhuex"]
+[ext_resource type="Resource" uid="uid://dhs1t04ij5e8x" path="res://资源/单位/玩家/格斗家.tres" id="2_2bbly"]
+[ext_resource type="Texture2D" uid="uid://dpxw8tsbgrfse" path="res://物料资源/sprites/Players/Player_2.png" id="2_lvtxf"]
+
+[node name="玩家（格斗者）" instance=ExtResource("1_bhuex")]
+"属性" = ExtResource("2_2bbly")
+
+[node name="角色精灵" parent="视觉效果" index="1"]
+texture = ExtResource("2_lvtxf")

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="类_物品法宝" load_steps=6 format=3 uid="uid://djvepa44r2vmu"]
+
+[ext_resource type="Script" uid="uid://bua6y7f0glask" path="res://资源/物品/法宝/物品_法宝.gd" id="1_ehmyc"]
+[ext_resource type="Resource" uid="uid://dqkbhv30nltc1" path="res://资源/物品/法宝/远程/激光枪/法宝_激光枪2.tres" id="2_ehmyc"]
+[ext_resource type="PackedScene" uid="uid://ckrekd4i721xj" path="res://场景/法宝/远程/法宝_激光枪.tscn" id="3_ehmyc"]
+[ext_resource type="Resource" uid="uid://cr6yfxe18tlfv" path="res://资源/物品/法宝/远程/激光枪/属性_激光枪_1.tres" id="4_57o0i"]
+[ext_resource type="Texture2D" uid="uid://crs6paux78un0" path="res://物料资源/sprites/Weapons/Icons/weapon_laser_icon.png" id="5_ehmyc"]
+
+[resource]
+script = ExtResource("1_ehmyc")
+"场景" = ExtResource("3_ehmyc")
+"属性" = ExtResource("4_57o0i")
+"品质提升" = ExtResource("2_ehmyc")
+"物品_名称" = "激光枪1"
+"物品_图标" = ExtResource("5_ehmyc")
+"物品_消耗" = 15
+metadata/_custom_type_script = "uid://bua6y7f0glask"

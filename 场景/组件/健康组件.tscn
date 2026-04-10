@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bot60a516lw8j"]
+
+[ext_resource type="Script" uid="uid://dsk2mkjwacqgl" path="res://场景/组件/健康组件.gd" id="1_hcqgi"]
+
+[node name="健康组件" type="Node"]
+script = ExtResource("1_hcqgi")

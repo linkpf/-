@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://m6phg7w1mo24"]
+
+[ext_resource type="Script" uid="uid://jnhdfh087rla" path="res://场景/组件/碰撞盒组件.gd" id="1_qityc"]
+
+[node name="碰撞盒组件" type="Area2D"]
+script = ExtResource("1_qityc")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]

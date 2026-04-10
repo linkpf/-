@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="类_单位属性" load_steps=3 format=3 uid="uid://ca7ugx4ybco1d"]
+
+[ext_resource type="Script" uid="uid://tbb6sd5385tr" path="res://资源/单位/单位_属性.gd" id="1_6ly3n"]
+[ext_resource type="Texture2D" uid="uid://cproxhccob85g" path="res://物料资源/sprites/Players/Player_1.png" id="2_ynnks"]
+
+[resource]
+script = ExtResource("1_6ly3n")
+"名称" = "圆球1号"
+"图标" = ExtResource("2_ynnks")
+"生命" = 15.0
+"生命恢复_波次" = 3.0
+"伤害增加_波次" = 0.0
+"阻挡概率" = 50.0
+"金币_掉落" = 0
+metadata/_custom_type_script = "uid://tbb6sd5385tr"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="类_物品法宝" load_steps=5 format=3 uid="uid://ugyks0fxf3xg"]
+
+[ext_resource type="Script" uid="uid://bua6y7f0glask" path="res://资源/物品/法宝/物品_法宝.gd" id="1_atssq"]
+[ext_resource type="Resource" uid="uid://dd7sbxl852c5r" path="res://资源/物品/法宝/近战/斧/属性_斧_4.tres" id="3_ggx8c"]
+[ext_resource type="PackedScene" uid="uid://dy3mtnluusiek" path="res://场景/法宝/近战/法宝_斧.tscn" id="4_dvwlg"]
+[ext_resource type="Texture2D" uid="uid://d8op56q0uwh1" path="res://物料资源/sprites/Weapons/Icons/weapon_axe_icon.png" id="5_atssq"]
+
+[resource]
+script = ExtResource("1_atssq")
+"场景" = ExtResource("4_dvwlg")
+"属性" = ExtResource("3_ggx8c")
+"物品_名称" = "斧4"
+"物品_图标" = ExtResource("5_atssq")
+"物品_消耗" = 12
+metadata/_custom_type_script = "uid://bua6y7f0glask"

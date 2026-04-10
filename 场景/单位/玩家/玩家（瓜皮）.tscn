@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpk4vc3cmh77f"]
+
+[ext_resource type="PackedScene" uid="uid://dxxo68qy3n652" path="res://场景/单位/玩家/玩家（圆球1号）.tscn" id="1_owpqv"]
+[ext_resource type="Texture2D" uid="uid://dq63ocnu3lset" path="res://物料资源/sprites/Players/Player_3}.png" id="2_ev0ll"]
+[ext_resource type="Resource" uid="uid://b7gesokaj7wr7" path="res://资源/单位/玩家/瓜皮.tres" id="2_o4c8a"]
+
+[node name="玩家（瓜皮）" instance=ExtResource("1_owpqv")]
+"属性" = ExtResource("2_o4c8a")
+
+[node name="角色精灵" parent="视觉效果" index="1"]
+texture = ExtResource("2_ev0ll")

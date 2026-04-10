@@ -1,0 +1,68 @@
+[gd_scene load_steps=10 format=3 uid="uid://cxc4hyh6x14uf"]
+
+[ext_resource type="PackedScene" uid="uid://dkgotc02u0xkm" path="res://场景/单位/单位.tscn" id="1_8ikh3"]
+[ext_resource type="Script" uid="uid://bo6w3imluj3go" path="res://场景/单位/敌人/敌人1号.gd" id="2_trber"]
+[ext_resource type="Texture2D" uid="uid://d1ou504pylric" path="res://物料资源/sprites/Enemies/Enemy_1.png" id="2_xw40f"]
+[ext_resource type="Resource" uid="uid://dgjhab2a03aen" path="res://资源/单位/敌人/敌人(原型1号).tres" id="3_qjrul"]
+[ext_resource type="PackedScene" uid="uid://m6phg7w1mo24" path="res://场景/组件/碰撞盒组件.tscn" id="5_qj7l4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qjrul"]
+radius = 11.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xw40f"]
+radius = 150.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1sx3d"]
+radius = 43.011627
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_34c3d"]
+radius = 43.011627
+
+[node name="敌人1号" instance=ExtResource("1_8ikh3")]
+collision_layer = 2
+script = ExtResource("2_trber")
+"拥挤偏移" = 20.0
+"属性" = ExtResource("3_qjrul")
+
+[node name="角色精灵" parent="视觉效果" index="1"]
+texture = ExtResource("2_xw40f")
+
+[node name="碰撞检测" parent="." index="1"]
+position = Vector2(0, -26)
+shape = SubResource("CircleShape2D_qjrul")
+
+[node name="视野区域" type="Area2D" parent="." index="3"]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="视野区域" index="0"]
+position = Vector2(0, -25)
+shape = SubResource("CircleShape2D_xw40f")
+
+[node name="伤害盒组件" parent="." index="4"]
+collision_layer = 8
+collision_mask = 16
+
+[node name="碰撞区域" type="CollisionShape2D" parent="伤害盒组件" index="0"]
+position = Vector2(0, -26)
+shape = SubResource("CircleShape2D_1sx3d")
+debug_color = Color(0.5925879, 0.54711306, 0, 0.41960785)
+
+[node name="碰撞盒组件" parent="." index="5" instance=ExtResource("5_qj7l4")]
+collision_layer = 4
+collision_mask = 32
+
+[node name="碰撞区域" type="CollisionShape2D" parent="碰撞盒组件" index="0"]
+position = Vector2(0, -26)
+shape = SubResource("CircleShape2D_34c3d")
+debug_color = Color(0.9563375, 9.62615e-07, 0.54104096, 0.41960785)
+
+[node name="生命条" parent="." index="7"]
+"背景颜色" = Color(0.015686275, 0.05490196, 0.16862746, 1)
+"填充颜色" = Color(0.37254903, 0.5372549, 0.75686276, 1)
+
+[node name="计时器_击退" type="Timer" parent="." index="9"]
+wait_time = 0.4
+one_shot = true
+
+[connection signal="timeout" from="计时器_击退" to="." method="_on_计时器_击退_timeout"]

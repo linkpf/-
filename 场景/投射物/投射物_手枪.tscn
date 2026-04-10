@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://8myrcur1c6sr"]
+
+[ext_resource type="Script" uid="uid://jnhdfh087rla" path="res://场景/组件/碰撞盒组件.gd" id="1_gytgw"]
+[ext_resource type="Script" uid="uid://dorsorwvsnokr" path="res://场景/投射物/投射物.gd" id="1_o3kb1"]
+[ext_resource type="Texture2D" uid="uid://45dwbyxmy4wd" path="res://物料资源/sprites/Projectiles/Projectile_2.png" id="1_tagtl"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tagtl"]
+radius = 17.029387
+
+[node name="投射物_手枪" type="Node2D" node_paths=PackedStringArray("碰撞盒")]
+script = ExtResource("1_o3kb1")
+"碰撞盒" = NodePath("类_碰撞盒组件")
+
+[node name="精灵" type="Sprite2D" parent="."]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("1_tagtl")
+
+[node name="可见屏幕通知器" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="类_碰撞盒组件" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 8
+script = ExtResource("1_gytgw")
+metadata/_custom_type_script = "uid://jnhdfh087rla"
+
+[node name="碰撞区域" type="CollisionShape2D" parent="类_碰撞盒组件"]
+shape = SubResource("CircleShape2D_tagtl")
+
+[connection signal="screen_exited" from="可见屏幕通知器" to="." method="_on_可见屏幕通知器_screen_exited"]
+[connection signal="area_entered" from="类_碰撞盒组件" to="." method="_on_类_碰撞盒组件_area_entered"]
+[connection signal="信号_触发碰撞" from="类_碰撞盒组件" to="." method="_on_类_碰撞盒组件_信号_触发碰撞"]

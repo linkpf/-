@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="类_单位属性" load_steps=3 format=3 uid="uid://ke0q8m8r6ehp"]
+
+[ext_resource type="Script" uid="uid://tbb6sd5385tr" path="res://资源/单位/单位_属性.gd" id="1_ehf06"]
+[ext_resource type="Texture2D" uid="uid://c6vplmpl4q4jr" path="res://物料资源/sprites/Enemies/Enemy_3.png" id="2_ehf06"]
+
+[resource]
+script = ExtResource("1_ehf06")
+"名称" = "敌人牛角"
+"类型" = 1
+"图标" = ExtResource("2_ehf06")
+"生命" = 10
+"生命恢复_波次" = 2.0
+"伤害增加_波次" = 0.5
+"速度" = 150
+"幸运" = 0.0
+"阻挡概率" = 1.0
+metadata/_custom_type_script = "uid://tbb6sd5385tr"

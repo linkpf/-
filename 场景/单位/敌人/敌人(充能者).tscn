@@ -1,0 +1,73 @@
+[gd_scene load_steps=8 format=3 uid="uid://dgpjt8b2f7oop"]
+
+[ext_resource type="PackedScene" uid="uid://cxc4hyh6x14uf" path="res://场景/单位/敌人/敌人(原型1号).tscn" id="1_0mfg5"]
+[ext_resource type="Texture2D" uid="uid://emsi6ifyt0vf" path="res://物料资源/sprites/Enemies/Enemy_5.png" id="2_842yc"]
+[ext_resource type="Resource" uid="uid://hahm74ca4ghh" path="res://资源/单位/敌人/敌人(充能者).tres" id="2_ptsdu"]
+[ext_resource type="Script" uid="uid://bpm3k4gxqv845" path="res://场景/单位/敌人/充能_行为.gd" id="4_dt8kh"]
+
+[sub_resource type="Animation" id="Animation_hl0w8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("视觉效果/角色精灵:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_dt8kh"]
+resource_name = "充能"
+length = 0.7
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("视觉效果/角色精灵:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.23137255, 0.24313726, 1), Color(1, 1, 1, 1), Color(1, 0.23137255, 0.24313726, 1), Color(1, 1, 1, 1), Color(1, 0.23137255, 0.24313726, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_icnoc"]
+_data = {
+&"RESET": SubResource("Animation_hl0w8"),
+&"充能": SubResource("Animation_dt8kh")
+}
+
+[node name="敌人(充能者)" instance=ExtResource("1_0mfg5")]
+"属性" = ExtResource("2_ptsdu")
+
+[node name="角色精灵" parent="视觉效果" index="1"]
+texture = ExtResource("2_842yc")
+
+[node name="碰撞检测" parent="." index="1"]
+visible = false
+
+[node name="视野区域" parent="." index="3"]
+visible = false
+
+[node name="伤害盒组件" parent="." index="4"]
+visible = false
+
+[node name="碰撞盒组件" parent="." index="5"]
+visible = false
+
+[node name="充能行为" type="Node2D" parent="." index="10" node_paths=PackedStringArray("敌人", "充能特效")]
+script = ExtResource("4_dt8kh")
+"敌人" = NodePath("..")
+"充能特效" = NodePath("充能特效")
+
+[node name="充能特效" type="AnimationPlayer" parent="充能行为" index="0"]
+root_node = NodePath("../..")
+libraries = {
+&"": SubResource("AnimationLibrary_icnoc")
+}

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="类_刷新_基础数据" format=3 uid="uid://5n7paayqjfyd"]
+
+[ext_resource type="Script" uid="uid://vpn82nyppmgx" path="res://资源/怪物刷新/刷新_基础数据.gd" id="1_w6mg5"]
+[ext_resource type="Script" uid="uid://bqqjg2m7od4s2" path="res://资源/怪物刷新/刷新_单位数据.gd" id="2_t60nq"]
+[ext_resource type="PackedScene" uid="uid://cxc4hyh6x14uf" path="res://场景/单位/敌人/敌人(原型1号).tscn" id="3_mc4uc"]
+[ext_resource type="PackedScene" uid="uid://dgpjt8b2f7oop" path="res://场景/单位/敌人/敌人(充能者).tscn" id="4_ihgwh"]
+[ext_resource type="PackedScene" uid="uid://oja4s8ybmy81" path="res://场景/单位/敌人/敌人(射手).tscn" id="5_xtvjo"]
+
+[sub_resource type="Resource" id="Resource_sxerr"]
+script = ExtResource("2_t60nq")
+"单位场景" = ExtResource("3_mc4uc")
+"单位权重" = 6.0
+metadata/_custom_type_script = "uid://bqqjg2m7od4s2"
+
+[sub_resource type="Resource" id="Resource_ro2wv"]
+script = ExtResource("2_t60nq")
+"单位场景" = ExtResource("4_ihgwh")
+"单位权重" = 3.0
+metadata/_custom_type_script = "uid://bqqjg2m7od4s2"
+
+[sub_resource type="Resource" id="Resource_clgvr"]
+script = ExtResource("2_t60nq")
+"单位场景" = ExtResource("5_xtvjo")
+"单位权重" = 1.0
+metadata/_custom_type_script = "uid://bqqjg2m7od4s2"
+
+[resource]
+script = ExtResource("1_w6mg5")
+"初始波次" = 1
+"结束波次" = 5
+"波次时间" = 10.0
+"单位列表" = Array[ExtResource("2_t60nq")]([SubResource("Resource_sxerr"), SubResource("Resource_ro2wv"), SubResource("Resource_clgvr")])
+"最小_生成时间" = 0.5
+"最大_生成时间" = 2.0
+metadata/_custom_type_script = "uid://vpn82nyppmgx"

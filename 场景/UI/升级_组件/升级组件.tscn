@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://bibmuyb7jx3g6"]
+
+[ext_resource type="PackedScene" uid="uid://b5ndqpasih0gb" path="res://场景/UI/升级_页/升级页.tscn" id="1_6203g"]
+[ext_resource type="Script" uid="uid://bmmmdgd1vnyn0" path="res://场景/UI/升级_组件/升级组件.gd" id="1_vcd1w"]
+[ext_resource type="PackedScene" uid="uid://ddjl5ktjr37q5" path="res://场景/UI/状态容器/状态容器.tscn" id="2_vcd1w"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_s5q2e"]
+font_size = 120
+
+[node name="升级组件" type="Panel" unique_id=1642545123]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vcd1w")
+
+[node name="边距容器" type="MarginContainer" parent="." unique_id=689983705]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="垂直容器" type="HBoxContainer" parent="边距容器" unique_id=251567648]
+layout_mode = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="水平容器" type="VBoxContainer" parent="边距容器/垂直容器" unique_id=427255300]
+layout_mode = 2
+theme_override_constants/separation = 64
+alignment = 1
+
+[node name="Label" type="Label" parent="边距容器/垂直容器/水平容器" unique_id=2038580840]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "波战斗结束"
+label_settings = SubResource("LabelSettings_s5q2e")
+
+[node name="垂直容器" type="HBoxContainer" parent="边距容器/垂直容器/水平容器" unique_id=406167111]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="升级页" parent="边距容器/垂直容器/水平容器/垂直容器" unique_id=361102755 instance=ExtResource("1_6203g")]
+layout_mode = 2
+
+[node name="升级页2" parent="边距容器/垂直容器/水平容器/垂直容器" unique_id=1962925331 instance=ExtResource("1_6203g")]
+layout_mode = 2
+
+[node name="升级页3" parent="边距容器/垂直容器/水平容器/垂直容器" unique_id=1413335401 instance=ExtResource("1_6203g")]
+layout_mode = 2
+
+[node name="升级页4" parent="边距容器/垂直容器/水平容器/垂直容器" unique_id=805563828 instance=ExtResource("1_6203g")]
+layout_mode = 2
+
+[node name="状态容器2" parent="边距容器/垂直容器" unique_id=19331882 instance=ExtResource("2_vcd1w")]
+layout_mode = 2
+size_flags_vertical = 4

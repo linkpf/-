@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://dy3mtnluusiek"]
+
+[ext_resource type="PackedScene" uid="uid://6ybktijusv3r" path="res://场景/法宝/法宝.tscn" id="1_nto2l"]
+[ext_resource type="Texture2D" uid="uid://bbw1axlomamnl" path="res://物料资源/sprites/Weapons/Melee/Weapon_axe.png" id="2_exmce"]
+[ext_resource type="Script" uid="uid://jnhdfh087rla" path="res://场景/组件/碰撞盒组件.gd" id="2_suc8u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exmce"]
+size = Vector2(74, 38)
+
+[node name="法宝_斧" instance=ExtResource("1_nto2l")]
+
+[node name="精灵" parent="." index="0"]
+position = Vector2(18, 0)
+texture = ExtResource("2_exmce")
+
+[node name="碰撞盒组件" type="Area2D" parent="精灵" index="0"]
+z_index = 1
+scale = Vector2(4, 4)
+collision_layer = 16
+collision_mask = 8
+script = ExtResource("2_suc8u")
+metadata/_custom_type_script = "uid://jnhdfh087rla"
+
+[node name="碰撞盒区域" type="CollisionShape2D" parent="精灵/碰撞盒组件" index="0"]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_exmce")
+debug_color = Color(0.90831125, 0.00012648762, 0.74441934, 0.41960785)
+
+[node name="法宝行为" parent="." index="3" node_paths=PackedStringArray("碰撞盒", "法宝")]
+"碰撞盒" = NodePath("../精灵/碰撞盒组件")
+"法宝" = NodePath("..")

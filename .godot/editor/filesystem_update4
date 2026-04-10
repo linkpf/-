@@ -1,0 +1,11 @@
+res://配置表/法宝配置表.后坐力.translation
+res://配置表/法宝配置表.远程.translation
+res://配置表/法宝配置表.物品.translation
+res://场景/战斗场景.gd
+res://外部挂载/配置表管理器.gd
+res://场景/UI/升级_组件/升级组件.tscn
+res://特效/闪光.gdshader
+res://addons/gopilot_assist/shortcuts/complete_code.tres
+res://资源/怪物刷新/数据/刷新波次_1_5.tres
+res://场景/UI/主界面/主界面.gd
+res://外部挂载/全局.gd

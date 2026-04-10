@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://c78a5pfb2kgtl"]
+
+[ext_resource type="Script" uid="uid://hwkgjmr5v8vd" path="res://场景/战斗场景.gd" id="1_fr3q7"]
+[ext_resource type="Texture2D" uid="uid://cy4xfx762bxgb" path="res://物料资源/sprites/BG.png" id="1_yd82i"]
+[ext_resource type="Texture2D" uid="uid://ov4fmsbglo55" path="res://物料资源/sprites/Map.png" id="2_q5w8x"]
+[ext_resource type="Script" uid="uid://dawlkwf4ckmek" path="res://场景/摄像机.gd" id="4_m3fio"]
+[ext_resource type="PackedScene" uid="uid://dgpjt8b2f7oop" path="res://场景/单位/敌人/敌人(充能者).tscn" id="5_e7s5r"]
+[ext_resource type="PackedScene" uid="uid://oja4s8ybmy81" path="res://场景/单位/敌人/敌人(射手).tscn" id="7_hbnbd"]
+[ext_resource type="Script" uid="uid://cylhm51jfluaj" path="res://场景/敌人刷新器.gd" id="8_8ax8v"]
+[ext_resource type="Resource" uid="uid://5n7paayqjfyd" path="res://资源/怪物刷新/数据/刷新波次_1_5.tres" id="9_da3cy"]
+[ext_resource type="Script" uid="uid://vpn82nyppmgx" path="res://资源/怪物刷新/刷新_基础数据.gd" id="9_nfx6a"]
+[ext_resource type="PackedScene" uid="uid://ddjl5ktjr37q5" path="res://场景/UI/状态容器/状态容器.tscn" id="11_vtywe"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_nfx6a"]
+font_size = 64
+
+[node name="战斗场景" type="Node2D" unique_id=722090069]
+script = ExtResource("1_fr3q7")
+"飘字颜色_标准" = Color(1, 1, 1, 1)
+"飘字颜色_阻挡" = Color(1, 0.2901961, 0.45490196, 1)
+"飘字颜色_回复" = Color(0, 0.627451, 0.02745098, 1)
+
+[node name="黑色背景" type="Sprite2D" parent="." unique_id=1789906253]
+scale = Vector2(2, 2)
+texture = ExtResource("1_yd82i")
+
+[node name="草地背景" type="Sprite2D" parent="." unique_id=408713254]
+scale = Vector2(2, 2)
+texture = ExtResource("2_q5w8x")
+
+[node name="摄像机" type="Camera2D" parent="." unique_id=692970717]
+script = ExtResource("4_m3fio")
+
+[node name="敌人(充能者)" parent="." unique_id=611369373 instance=ExtResource("5_e7s5r")]
+position = Vector2(-394, -82)
+
+[node name="敌人(射手)" parent="." unique_id=1345707090 instance=ExtResource("7_hbnbd")]
+position = Vector2(-701, 198)
+
+[node name="敌人刷新器" type="Node2D" parent="." unique_id=1611190869]
+position = Vector2(-701, 198)
+script = ExtResource("8_8ax8v")
+"波次数据" = Array[ExtResource("9_nfx6a")]([ExtResource("9_da3cy")])
+
+[node name="计时器_敌人刷新" type="Timer" parent="敌人刷新器" unique_id=106107296]
+one_shot = true
+
+[node name="计时器_波次刷新" type="Timer" parent="敌人刷新器" unique_id=667987558]
+one_shot = true
+
+[node name="游戏UI" type="CanvasLayer" parent="." unique_id=135829550]
+
+[node name="波次序号" type="Label" parent="游戏UI" unique_id=2127416074]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -85.5
+offset_right = 85.5
+offset_bottom = 85.333336
+grow_horizontal = 2
+size_flags_vertical = 0
+text = "波次 1"
+label_settings = SubResource("LabelSettings_nfx6a")
+horizontal_alignment = 1
+
+[node name="波次剩余时间" type="Label" parent="游戏UI" unique_id=1220579144]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -85.5
+offset_top = 100.0
+offset_right = 85.5
+offset_bottom = 185.33334
+grow_horizontal = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+text = "10"
+label_settings = SubResource("LabelSettings_nfx6a")
+horizontal_alignment = 1
+
+[node name="状态容器" parent="游戏UI" unique_id=975867805 instance=ExtResource("11_vtywe")]
+
+[connection signal="timeout" from="敌人刷新器/计时器_敌人刷新" to="敌人刷新器" method="_on_计时器_敌人刷新_timeout"]
+[connection signal="timeout" from="敌人刷新器/计时器_波次刷新" to="敌人刷新器" method="_on_计时器_波次刷新_timeout"]

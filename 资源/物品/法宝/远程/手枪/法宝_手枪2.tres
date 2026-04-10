@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="类_物品法宝" load_steps=6 format=3 uid="uid://42kc3pftfakd"]
+
+[ext_resource type="Script" uid="uid://bua6y7f0glask" path="res://资源/物品/法宝/物品_法宝.gd" id="1_5rif2"]
+[ext_resource type="Resource" uid="uid://ce25bkkqe8awm" path="res://资源/物品/法宝/远程/手枪/法宝_手枪3.tres" id="2_hp2kc"]
+[ext_resource type="PackedScene" uid="uid://cjh5a4uoa32x7" path="res://场景/法宝/远程/法宝_手枪.tscn" id="2_mt1cs"]
+[ext_resource type="Texture2D" uid="uid://ctbl7s5o37g7v" path="res://物料资源/sprites/Weapons/Icons/weapon_pistol_icon.png" id="4_sf6b4"]
+[ext_resource type="Resource" uid="uid://b3fcrfxfkeka8" path="res://资源/物品/法宝/远程/手枪/属性_手枪_2.tres" id="4_vkjm4"]
+
+[resource]
+script = ExtResource("1_5rif2")
+"场景" = ExtResource("2_mt1cs")
+"属性" = ExtResource("4_vkjm4")
+"品质提升" = ExtResource("2_hp2kc")
+"物品_名称" = "手枪1"
+"物品_图标" = ExtResource("4_sf6b4")
+"物品_品质" = 1
+"物品_消耗" = 15
+metadata/_custom_type_script = "uid://bua6y7f0glask"
